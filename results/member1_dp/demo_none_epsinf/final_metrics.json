@@ -3,7 +3,7 @@
  "local_epochs": 5,
  "clients": 3,
  "strategy": "FedAvg",
- "seconds": 13.9,
+ "seconds": 41.8,
  "dp_config": {
   "mode": "none",
   "clip_norm": 1.0,

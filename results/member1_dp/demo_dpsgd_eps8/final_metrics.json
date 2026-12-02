@@ -3,7 +3,7 @@
  "local_epochs": 5,
  "clients": 3,
  "strategy": "FedAvg",
- "seconds": 10.7,
+ "seconds": 25.7,
  "dp_config": {
   "mode": "dpsgd",
   "clip_norm": 1.0,
@@ -20,7 +20,7 @@
  },
  "epsilon_spent": 7.998619099356189,
  "global_test": {
-  "loss": 8.664605140686035,
+  "loss": 8.664610862731934,
   "accuracy": 0.4444444444444444,
   "precision_macro": 0.5122549019607843,
   "recall_macro": 0.43737373737373736,
