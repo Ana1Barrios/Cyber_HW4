@@ -1,0 +1,11 @@
+ok  clipping: norm 31.09 -> 1.00, small update unchanged
+ok  noise: empirical std 0.6991 (target 0.7)
+ok  Gaussian RDP closed form, eps(z=2, T=10, delta=1e-5) = 8.088
+skip dp_accounting not installed (pip install dp-accounting to run this check)
+ok  calibration: target eps 1.0 -> z = 21.631 (eps 1.000)
+ok  calibration: target eps 4.0 -> z = 6.269 (eps 3.999)
+ok  calibration: target eps 8.0 -> z = 3.524 (eps 7.997)
+ok  DP-SGD step: per-example grad norms [25.600000381469727, 44.689998626708984, 28.670000076293945, 26.68000030517578, 23.889999389648438, 28.450000762939453, 0.0, 38.060001373291016], clipped fraction 0.88
+
+all DP tests passed
+test_dp exit 0

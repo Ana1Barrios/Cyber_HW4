@@ -1,0 +1,127 @@
+{
+  "experiment": "federated_malware_image_classification",
+  "rounds": 20,
+  "local_epochs": 5,
+  "clients": 3,
+  "strategy": "FedAvg",
+  "model": "small_cnn_128x128_grayscale",
+  "training_images": {
+    "client1": 50,
+    "client2": 50,
+    "client3": 51
+  },
+  "global_test_images": 48,
+  "seconds": 20.3,
+  "dp_config": {
+    "mode": "none",
+    "clip_norm": 1.0,
+    "noise_multiplier": null,
+    "target_epsilon": 8.0,
+    "delta": 1e-05,
+    "noise_placement": "local",
+    "num_clients": 3,
+    "seed": 42,
+    "batch_size": 0,
+    "optimizer": "sgd",
+    "learning_rate": 0.25,
+    "frozen_layers": []
+  },
+  "epsilon_spent_max_client": -1.0,
+  "global_test": {
+    "test_samples": 48,
+    "accuracy": 0.3541666666666667,
+    "macro_precision": 0.3193167701863354,
+    "macro_recall": 0.3705194805194805,
+    "macro_f1": 0.332192513368984,
+    "confusion_matrix": [
+      [
+        3,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        7,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        6,
+        0
+      ],
+      [
+        3,
+        0,
+        3,
+        2,
+        0
+      ]
+    ],
+    "classification_report": {
+      "agenttesla": {
+        "precision": 0.3,
+        "recall": 0.25,
+        "f1-score": 0.2727272727272727,
+        "support": 12.0
+      },
+      "amadey": {
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.8,
+        "support": 7.0
+      },
+      "asyncrat": {
+        "precision": 0.2857142857142857,
+        "recall": 0.2,
+        "f1-score": 0.23529411764705882,
+        "support": 10.0
+      },
+      "formbook": {
+        "precision": 0.2608695652173913,
+        "recall": 0.5454545454545454,
+        "f1-score": 0.35294117647058826,
+        "support": 11.0
+      },
+      "lokibot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 8.0
+      },
+      "accuracy": 0.3541666666666667,
+      "macro avg": {
+        "precision": 0.3193167701863354,
+        "recall": 0.3705194805194805,
+        "f1-score": 0.332192513368984,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.30368141821946165,
+        "recall": 0.3541666666666667,
+        "f1-score": 0.3147504456327986,
+        "support": 48.0
+      }
+    }
+  },
+  "families": [
+    "agenttesla",
+    "amadey",
+    "asyncrat",
+    "formbook",
+    "lokibot"
+  ],
+  "image_description": "128x128 grayscale images derived from the first 16384 bytes of each malware binary, normalized to [0,1]."
+}

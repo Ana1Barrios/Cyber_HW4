@@ -1,0 +1,1016 @@
+WARNING :   DEPRECATED FEATURE: flwr.server.start_server() is deprecated.
+	Instead, use the `flower-superlink` CLI command to start a SuperLink as shown below:
+
+		$ flower-superlink --insecure
+
+	To view usage and all available options, run:
+
+		$ flower-superlink --help
+
+	Using `start_server()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+INFO :      Starting Flower server, config: num_rounds=20, no round_timeout
+INFO :      Flower ECE: gRPC server running (20 rounds), SSL is disabled
+INFO :      [INIT]
+INFO :      Using initial global parameters provided by strategy
+INFO :      Starting evaluation of initial global parameters
+[server] round  0: global accuracy=0.241 macro-F1=0.148
+INFO :      initial parameters (loss, other metrics): 1.593896746635437, {'accuracy': 0.24074074074074073, 'precision_macro': 0.13174603174603175, 'recall_macro': 0.2363636363636364, 'f1_macro': 0.1479245283018868}
+INFO :      
+INFO :      [ROUND 1]
+[client 3] train=56 val=15 features=1040
+[client 3] DP dpsgd: C=1 z=6.382 delta=1e-05 q=1.000 planned steps=100 -> eps=8.00
+[client 2] train=57 val=15 features=1040
+[client 2] DP dpsgd: C=1 z=6.382 delta=1e-05 q=1.000 planned steps=100 -> eps=8.00
+WARNING :   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+WARNING :   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[client 1] train=57  val=15  features=1040
+[client 1] DP dpsgd: C=1 z=6.382 delta=1e-05 q=1.000 planned steps=100 -> eps=8.00
+WARNING :   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      
+INFO :      Received: train message f81698a5-fa3e-44d6-abd1-48af6c1719f9
+INFO :      Received: train message fd41257b-50a9-4726-94d2-f0bcdb48675d
+INFO :      
+INFO :      Received: train message 60824458-57f5-42f5-b973-a395cb9cb9df
+[client 3] round 1 DP fit: loss=1.8721 epsilon=1.46
+[client 2] round 1 DP fit: loss=1.9400 epsilon=1.46
+[client 1] round 1 DP fit: loss=1.6556 epsilon=1.46
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  1: global accuracy=0.278 macro-F1=0.213
+INFO :      fit progress: (1, 1.6376022100448608, {'accuracy': 0.2777777777777778, 'precision_macro': 0.30158730158730157, 'recall_macro': 0.2792929292929293, 'f1_macro': 0.2133057280883368}, 8.180411790999642)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 47058311-33c5-4fd7-aa1f-e88a7527edad
+INFO :      
+INFO :      Received: evaluate message 82d537ee-0b40-4cca-8b2e-0d6d43df2fda
+INFO :      
+INFO :      Received: evaluate message 05f8ad75-a547-4a19-b5b9-1ac8ece9cf79
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 2]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 8544023b-7a30-44ed-bca3-f11ea4cb0e87
+INFO :      
+INFO :      Received: train message fb54972f-dffd-48a9-b682-56a4645e27a0
+INFO :      
+INFO :      Received: train message 0207343d-18d0-4bf2-a38b-59e3172d513f
+[client 2] round 1 eval: val_acc=0.200 val_f1=0.194
+[client 2] round 2 DP fit: loss=6.1887 epsilon=2.15
+[client 1] round 1 eval: val_acc=0.267 val_f1=0.195
+[client 1] round 2 DP fit: loss=8.0906 epsilon=2.15
+[client 3] round 1 eval: val_acc=0.133 val_f1=0.062
+[client 3] round 2 DP fit: loss=4.2554 epsilon=2.15
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  2: global accuracy=0.204 macro-F1=0.140
+INFO :      fit progress: (2, 3.078049659729004, {'accuracy': 0.2037037037037037, 'precision_macro': 0.11582417582417581, 'recall_macro': 0.201010101010101, 'f1_macro': 0.14024142719794894}, 8.305764624998119)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 87bfaff7-05b7-4ff7-9ffd-8f34d8a7be73
+INFO :      
+INFO :      Received: evaluate message 3434f1ee-1cdd-4957-b04f-b5ce7f60e5ec
+INFO :      
+INFO :      Received: evaluate message 623dcef1-562b-4d05-ba5e-1cce0ae4f6d5
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 3]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message f714b528-413e-47db-ad06-7da402381f00
+INFO :      
+INFO :      Received: train message 5518086f-0694-4b3a-b5c2-511222e4b986
+INFO :      
+INFO :      Received: train message 2f17dfae-3118-4556-b91e-26f0c462bd43
+[client 3] round 2 eval: val_acc=0.133 val_f1=0.111
+[client 3] round 3 DP fit: loss=7.2162 epsilon=2.69
+[client 2] round 2 eval: val_acc=0.267 val_f1=0.248
+[client 2] round 3 DP fit: loss=10.9073 epsilon=2.69
+[client 1] round 2 eval: val_acc=0.133 val_f1=0.084
+[client 1] round 3 DP fit: loss=18.4098 epsilon=2.69
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  3: global accuracy=0.204 macro-F1=0.151
+INFO :      fit progress: (3, 5.530391693115234, {'accuracy': 0.2037037037037037, 'precision_macro': 0.12549019607843137, 'recall_macro': 0.19646464646464645, 'f1_macro': 0.15051353874883286}, 8.41525645799993)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 1cab3b43-6a8e-45c6-8e9a-3316b6f32ebb
+INFO :      
+INFO :      Received: evaluate message 27ae36ac-6772-43cd-b3dc-99b974650964
+INFO :      
+INFO :      Received: evaluate message f13bfbce-5c7a-442c-9520-ea8d23e15e89
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 4]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 553a834c-1e85-4e8c-94ca-6eb0304ca5ee
+INFO :      
+INFO :      Received: train message 3258a80a-e5c5-4026-b396-3fcad772aaa6
+INFO :      
+INFO :      Received: train message 9aacd141-6c91-447e-83e6-505728e1b903
+[client 2] round 3 eval: val_acc=0.133 val_f1=0.089
+[client 2] round 4 DP fit: loss=15.0003 epsilon=3.16
+[client 1] round 3 eval: val_acc=0.400 val_f1=0.248
+[client 1] round 4 DP fit: loss=23.8970 epsilon=3.16
+[client 3] round 3 eval: val_acc=0.067 val_f1=0.067
+[client 3] round 4 DP fit: loss=15.7225 epsilon=3.16
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  4: global accuracy=0.185 macro-F1=0.160
+INFO :      fit progress: (4, 8.126564025878906, {'accuracy': 0.18518518518518517, 'precision_macro': 0.15459236326109388, 'recall_macro': 0.1974747474747475, 'f1_macro': 0.1598667053028108}, 8.523948082998686)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 35075527-c04f-4559-b617-2606a1076773
+INFO :      
+INFO :      Received: evaluate message 1987b2ed-ef33-4a21-a7ff-7648b0b05a82
+INFO :      
+INFO :      Received: evaluate message fae1ddcb-1668-44b8-9c47-672c5fa2a92a
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 5]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message f05b0e64-403d-40b7-a301-165bad8e9550
+INFO :      
+INFO :      Received: train message 812d40c7-dec0-4e63-aa5a-6d72fb00e6da
+INFO :      
+INFO :      Received: train message 49f0f647-b809-43b4-af8f-6eac24514fa5
+[client 3] round 4 eval: val_acc=0.133 val_f1=0.137
+[client 3] round 5 DP fit: loss=26.5067 epsilon=3.59
+[client 1] round 4 eval: val_acc=0.133 val_f1=0.107
+[client 1] round 5 DP fit: loss=45.2360 epsilon=3.59
+[client 2] round 4 eval: val_acc=0.267 val_f1=0.244
+[client 2] round 5 DP fit: loss=36.6645 epsilon=3.59
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  5: global accuracy=0.185 macro-F1=0.188
+INFO :      fit progress: (5, 10.184608459472656, {'accuracy': 0.18518518518518517, 'precision_macro': 0.3385014985014985, 'recall_macro': 0.18282828282828284, 'f1_macro': 0.18813519813519813}, 8.632655165998585)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 2a898b33-0510-4477-89a7-821a275777b9
+INFO :      
+INFO :      Received: evaluate message a54cab07-e788-48d2-a558-0e5d65751dc6
+INFO :      
+INFO :      Received: evaluate message 50677900-1678-4ca8-81aa-aec30bd364b3
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 6]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message ee7bd2ab-86c6-4149-85cb-2e148886dea9
+INFO :      
+INFO :      Received: train message 160ce66d-08b3-444d-a223-6641ac67f358
+INFO :      
+INFO :      Received: train message ec6001f3-8534-485d-969d-2a76f1cb2354
+[client 3] round 5 eval: val_acc=0.333 val_f1=0.307
+[client 3] round 6 DP fit: loss=55.5524 epsilon=3.97
+[client 2] round 5 eval: val_acc=0.333 val_f1=0.306
+[client 2] round 6 DP fit: loss=74.0270 epsilon=3.97
+[client 1] round 5 eval: val_acc=0.267 val_f1=0.297
+[client 1] round 6 DP fit: loss=57.9815 epsilon=3.97
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  6: global accuracy=0.148 macro-F1=0.137
+INFO :      fit progress: (6, 11.78642749786377, {'accuracy': 0.14814814814814814, 'precision_macro': 0.133859649122807, 'recall_macro': 0.1424242424242424, 'f1_macro': 0.13665349143610012}, 8.739227749996644)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message d49a8eae-6234-4f8a-9063-fdacea2c4789
+INFO :      
+INFO :      Received: evaluate message 4690a0bc-7083-4fed-b0c3-a754d2ece656
+INFO :      
+INFO :      Received: evaluate message 03ebed9c-83b5-4864-8801-08f52c839d0d
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 7]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 970938ea-2218-4f3a-b00d-db34a0f9574d
+INFO :      
+INFO :      Received: train message 8392a10f-450b-48c2-8f79-6af1d8dc30c0
+INFO :      
+INFO :      Received: train message a2795e87-362d-49f2-880a-8da392e89bbd
+[client 3] round 6 eval: val_acc=0.333 val_f1=0.280
+[client 3] round 7 DP fit: loss=50.7176 epsilon=4.34
+[client 1] round 6 eval: val_acc=0.267 val_f1=0.260
+[client 1] round 7 DP fit: loss=90.7437 epsilon=4.34
+[client 2] round 6 eval: val_acc=0.333 val_f1=0.293
+[client 2] round 7 DP fit: loss=70.2446 epsilon=4.34
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  7: global accuracy=0.278 macro-F1=0.215
+INFO :      fit progress: (7, 11.300249099731445, {'accuracy': 0.2777777777777778, 'precision_macro': 0.20040372670807455, 'recall_macro': 0.26969696969696966, 'f1_macro': 0.21519409383186475}, 8.847110749997228)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 5ca0733c-3319-49cf-9a27-17adfc03f504
+INFO :      
+INFO :      Received: evaluate message 483a7230-127d-489e-b92f-11d1a090976d
+INFO :      
+INFO :      Received: evaluate message cf32ec63-5ecf-402e-989f-49b76367dde4
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 8]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 592cdf6b-1b59-4476-b17b-2ca2b11a037f
+INFO :      
+INFO :      Received: train message 12096bd6-ff29-4e80-981b-503c6504321b
+INFO :      
+INFO :      Received: train message 7c926654-7e53-4b66-a4a7-d6adb35d1323
+[client 2] round 7 eval: val_acc=0.533 val_f1=0.461
+[client 2] round 8 DP fit: loss=86.5088 epsilon=4.71
+[client 3] round 7 eval: val_acc=0.267 val_f1=0.221
+[client 3] round 8 DP fit: loss=80.3084 epsilon=4.71
+[client 1] round 7 eval: val_acc=0.133 val_f1=0.133
+[client 1] round 8 DP fit: loss=84.9165 epsilon=4.71
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  8: global accuracy=0.259 macro-F1=0.182
+INFO :      fit progress: (8, 10.741541862487793, {'accuracy': 0.25925925925925924, 'precision_macro': 0.18886446886446887, 'recall_macro': 0.25303030303030305, 'f1_macro': 0.1816117216117216}, 8.955765582999447)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message c39881fe-a7e1-48e1-82f2-9c4d4a01429d
+INFO :      
+INFO :      Received: evaluate message c59feab8-471a-4421-b305-02f9156bab1c
+INFO :      
+INFO :      Received: evaluate message 4c0f5772-7589-442a-84c1-d15d5bb5ee3b
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 9]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message fbad027c-57d1-4edf-92d6-d096528fcbdd
+INFO :      
+INFO :      Received: train message a99b0fe2-52c5-4b41-908f-62f546712418
+INFO :      
+INFO :      Received: train message 9d4d60ac-2178-44f1-af9d-81cc548f7adc
+[client 2] round 8 eval: val_acc=0.533 val_f1=0.473
+[client 2] round 9 DP fit: loss=123.2247 epsilon=5.02
+[client 1] round 8 eval: val_acc=0.200 val_f1=0.181
+[client 1] round 9 DP fit: loss=117.8331 epsilon=5.02
+[client 3] round 8 eval: val_acc=0.267 val_f1=0.216
+[client 3] round 9 DP fit: loss=72.2783 epsilon=5.02
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round  9: global accuracy=0.352 macro-F1=0.319
+INFO :      fit progress: (9, 9.558137893676758, {'accuracy': 0.35185185185185186, 'precision_macro': 0.3383333333333333, 'recall_macro': 0.34494949494949495, 'f1_macro': 0.31929693961952027}, 9.06324291599958)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message f09391b7-de17-44f8-ae3a-a6a240856260
+INFO :      
+INFO :      Received: evaluate message ba05bad2-3777-4fa5-9ce7-522840dd3b69
+INFO :      
+INFO :      Received: evaluate message dc42d95d-996e-42bc-9121-3f5d357e8399
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 10]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message fc18da5f-c08e-43ad-bdb2-3bdd456274a7
+INFO :      
+INFO :      Received: train message 77eb289f-9a9f-48a7-bb3d-97cff7cf48a2
+INFO :      
+INFO :      Received: train message 59b97203-b7da-4206-a57d-098076e222f7
+[client 2] round 9 eval: val_acc=0.467 val_f1=0.394
+[client 2] round 10 DP fit: loss=173.8598 epsilon=5.32
+[client 3] round 9 eval: val_acc=0.200 val_f1=0.183
+[client 3] round 10 DP fit: loss=129.2319 epsilon=5.32
+[client 1] round 9 eval: val_acc=0.267 val_f1=0.235
+[client 1] round 10 DP fit: loss=166.5311 epsilon=5.32
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 10: global accuracy=0.389 macro-F1=0.349
+INFO :      fit progress: (10, 9.21347713470459, {'accuracy': 0.3888888888888889, 'precision_macro': 0.3921056721056721, 'recall_macro': 0.3737373737373737, 'f1_macro': 0.34939761992393564}, 9.168101749997732)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message a6799aba-b60d-4171-af16-5e10350032e4
+INFO :      
+INFO :      Received: evaluate message aa2e3cf9-aceb-4531-8cfa-daa4c1d691df
+INFO :      
+INFO :      Received: evaluate message 957d90f3-f9e1-4a4a-9b4f-7c42c66e07b6
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 11]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 26284603-5248-462e-a9eb-32237a6f7b0b
+INFO :      
+INFO :      Received: train message be045a69-db9c-44f8-bd87-745b7c0726de
+INFO :      
+INFO :      Received: train message e0f0a90f-6a4a-4410-a23b-19b9f13b8dac
+[client 1] round 10 eval: val_acc=0.400 val_f1=0.352
+[client 1] round 11 DP fit: loss=139.6641 epsilon=5.63
+INFO :      Sent reply
+[client 2] round 10 eval: val_acc=0.333 val_f1=0.258
+[client 2] round 11 DP fit: loss=143.4820 epsilon=5.63
+[client 3] round 10 eval: val_acc=0.133 val_f1=0.147
+[client 3] round 11 DP fit: loss=160.6444 epsilon=5.63
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 11: global accuracy=0.407 macro-F1=0.353
+INFO :      fit progress: (11, 9.34356689453125, {'accuracy': 0.4074074074074074, 'precision_macro': 0.45263736263736265, 'recall_macro': 0.38636363636363635, 'f1_macro': 0.3533717948717949}, 9.27613024999664)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 14a75004-763b-4512-ab89-48ac9948ed03
+INFO :      
+INFO :      Received: evaluate message e3a88941-055f-44be-96ae-88a32ff8824c
+INFO :      
+INFO :      Received: evaluate message 0bf8580f-8099-43e7-9555-ad925ac05417
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 12]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 1b46a103-cf29-4701-a23f-fc3578cf0aa4
+INFO :      
+INFO :      Received: train message 9ed9db66-8f17-477d-9141-5ff35c59f63b
+INFO :      
+INFO :      Received: train message f9cd1344-b68d-4b5f-b65a-9c26d16ebc61
+[client 1] round 11 eval: val_acc=0.333 val_f1=0.298
+[client 1] round 12 DP fit: loss=230.2581 epsilon=5.94
+[client 3] round 11 eval: val_acc=0.133 val_f1=0.120
+[client 3] round 12 DP fit: loss=230.6142 epsilon=5.94
+[client 2] round 11 eval: val_acc=0.400 val_f1=0.374
+[client 2] round 12 DP fit: loss=185.4196 epsilon=5.94
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 12: global accuracy=0.463 macro-F1=0.388
+INFO :      fit progress: (12, 8.656060218811035, {'accuracy': 0.46296296296296297, 'precision_macro': 0.48026483320600966, 'recall_macro': 0.4424242424242424, 'f1_macro': 0.3877923800337594}, 9.381813249998231)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 7ae096bc-7307-4e19-9dc6-103165fa35a9
+INFO :      
+INFO :      Received: evaluate message 098b9c52-0e54-49fb-bc59-793c95502346
+INFO :      
+INFO :      Received: evaluate message 422e4628-c477-4895-b1ae-9656086054d4
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 13]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message e86fc70e-2277-407e-9d73-ac596f3c36a3
+INFO :      
+INFO :      Received: train message 6d379078-9c74-4197-995c-4aba92e3e8dd
+INFO :      
+INFO :      Received: train message 50ba298f-6620-41da-8c19-b601bfc58870
+[client 2] round 12 eval: val_acc=0.400 val_f1=0.374
+[client 2] round 13 DP fit: loss=156.0634 epsilon=6.24
+[client 3] round 12 eval: val_acc=0.133 val_f1=0.107
+[client 3] round 13 DP fit: loss=217.7127 epsilon=6.24
+[client 1] round 12 eval: val_acc=0.333 val_f1=0.283
+[client 1] round 13 DP fit: loss=321.0517 epsilon=6.24
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 13: global accuracy=0.481 macro-F1=0.400
+INFO :      fit progress: (13, 8.268760681152344, {'accuracy': 0.48148148148148145, 'precision_macro': 0.4367099567099567, 'recall_macro': 0.4606060606060606, 'f1_macro': 0.4004218004218004}, 9.488055915997393)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 4dd442b0-6b25-4f01-a6f4-71c18e78594f
+INFO :      
+INFO :      Received: evaluate message c521a7cb-efa1-4fd3-92cb-b6109f4f997a
+INFO :      
+INFO :      Received: evaluate message 9ef51830-e734-46c3-927b-c7b332402635
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 14]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 7f34094d-c02e-4dba-a85f-30aca828f098
+INFO :      
+INFO :      Received: train message e660a296-f057-4e58-9a39-43fc2bba10f7
+INFO :      
+INFO :      Received: train message fd67638d-f1a4-45c2-8014-502d82fdc216
+[client 2] round 13 eval: val_acc=0.400 val_f1=0.378
+[client 2] round 14 DP fit: loss=173.0508 epsilon=6.53
+[client 1] round 13 eval: val_acc=0.333 val_f1=0.314
+[client 1] round 14 DP fit: loss=222.4652 epsilon=6.53
+[client 3] round 13 eval: val_acc=0.067 val_f1=0.050
+[client 3] round 14 DP fit: loss=170.1835 epsilon=6.53
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 14: global accuracy=0.481 macro-F1=0.425
+INFO :      fit progress: (14, 8.084805488586426, {'accuracy': 0.48148148148148145, 'precision_macro': 0.4056721056721056, 'recall_macro': 0.4621212121212121, 'f1_macro': 0.4252288401253918}, 9.598363249999238)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 08b27c43-21e8-4956-8a40-398d45df8e51
+INFO :      
+INFO :      Received: evaluate message cbeb14a6-abf3-48a3-83a2-ca0520182b59
+INFO :      
+INFO :      Received: evaluate message c3c100f2-5ff3-4654-857a-cfdc1451d987
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 15]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message ed0ab265-a203-4286-9f6e-8611003e5e43
+INFO :      
+INFO :      Received: train message f2800e6e-c85c-424e-9db0-c95f1422f91e
+INFO :      
+INFO :      Received: train message 206c0f82-c3dc-4e8e-8ec7-b1f653337b08
+[client 3] round 14 eval: val_acc=0.133 val_f1=0.102
+[client 3] round 15 DP fit: loss=287.0905 epsilon=6.77
+[client 1] round 14 eval: val_acc=0.333 val_f1=0.328
+[client 1] round 15 DP fit: loss=397.5567 epsilon=6.77
+[client 2] round 14 eval: val_acc=0.467 val_f1=0.471
+[client 2] round 15 DP fit: loss=290.6800 epsilon=6.77
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 15: global accuracy=0.407 macro-F1=0.398
+INFO :      fit progress: (15, 8.72799301147461, {'accuracy': 0.4074074074074074, 'precision_macro': 0.418974358974359, 'recall_macro': 0.4035353535353535, 'f1_macro': 0.3978343294132768}, 9.711284665998392)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 40892cd9-a253-4b9a-b2e6-8a23a69b5503
+INFO :      
+INFO :      Received: evaluate message 6558d6fd-bfc1-4b3f-b303-93b60486c566
+INFO :      
+INFO :      Received: evaluate message 7e0052bf-92f1-4585-87e5-55616fcf5661
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 16]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 84a5ac1a-6cf9-4462-9d44-f907e24e3751
+INFO :      
+INFO :      Received: train message c0613db1-b643-4cde-b401-5788f8bb0ad7
+INFO :      
+INFO :      Received: train message e433a1e3-852f-468c-b127-b424ba009fe4
+[client 1] round 15 eval: val_acc=0.467 val_f1=0.393
+[client 1] round 16 DP fit: loss=297.1803 epsilon=7.02
+[client 3] round 15 eval: val_acc=0.200 val_f1=0.130
+[client 3] round 16 DP fit: loss=284.0649 epsilon=7.02
+[client 2] round 15 eval: val_acc=0.333 val_f1=0.249
+[client 2] round 16 DP fit: loss=348.3200 epsilon=7.02
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 16: global accuracy=0.426 macro-F1=0.412
+INFO :      fit progress: (16, 9.201017379760742, {'accuracy': 0.42592592592592593, 'precision_macro': 0.46126984126984133, 'recall_macro': 0.41767676767676765, 'f1_macro': 0.41171118465535034}, 9.82226320799964)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 80ef9d62-7524-4748-9860-696fdb102c8c
+INFO :      
+INFO :      Received: evaluate message 8182ab00-4ee2-47f4-b4d1-85224626cc49
+INFO :      
+INFO :      Received: evaluate message 457cf62e-c9c1-4c90-be8b-5338be4b7bed
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 17]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message c2c511af-954b-42f7-a2b8-d1f1a3aa3ed2
+INFO :      
+INFO :      Received: train message a26525d9-cf6b-4344-92b8-5d44ba0ee3df
+INFO :      
+INFO :      Received: train message 94409ed1-ea31-442b-89f0-718463d6e1fc
+[client 3] round 16 eval: val_acc=0.267 val_f1=0.159
+[client 3] round 17 DP fit: loss=437.9313 epsilon=7.26
+[client 2] round 16 eval: val_acc=0.333 val_f1=0.317
+[client 2] round 17 DP fit: loss=369.0029 epsilon=7.26
+[client 1] round 16 eval: val_acc=0.400 val_f1=0.306
+[client 1] round 17 DP fit: loss=575.6736 epsilon=7.26
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 17: global accuracy=0.444 macro-F1=0.436
+INFO :      fit progress: (17, 8.905021667480469, {'accuracy': 0.4444444444444444, 'precision_macro': 0.44469696969696965, 'recall_macro': 0.4398989898989899, 'f1_macro': 0.4362637362637363}, 9.930055999997421)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 631c2c74-aa85-4764-a8bb-12c4253d7a17
+INFO :      
+INFO :      Received: evaluate message 1aaded65-32c5-4c7b-8c0c-abe9093fd44d
+INFO :      
+INFO :      Received: evaluate message c01fb9aa-d368-485d-a185-110bf21f54ed
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 18]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 37bc5718-c655-487b-9247-2b5a961bc015
+INFO :      
+INFO :      Received: train message 83f0146e-ad30-4705-841d-6f976bcfbb35
+INFO :      
+INFO :      Received: train message 1fb25e12-4095-4c2b-857a-39ff275da196
+[client 2] round 17 eval: val_acc=0.333 val_f1=0.327
+[client 2] round 18 DP fit: loss=416.3853 epsilon=7.51
+INFO :      Sent reply
+[client 3] round 17 eval: val_acc=0.267 val_f1=0.183
+[client 3] round 18 DP fit: loss=408.3355 epsilon=7.51
+INFO :      Sent reply
+[client 1] round 17 eval: val_acc=0.400 val_f1=0.317
+[client 1] round 18 DP fit: loss=445.0922 epsilon=7.51
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 18: global accuracy=0.444 macro-F1=0.420
+INFO :      fit progress: (18, 8.954512596130371, {'accuracy': 0.4444444444444444, 'precision_macro': 0.424512987012987, 'recall_macro': 0.43434343434343436, 'f1_macro': 0.419664677465189}, 10.042278165998141)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 901ee814-31f8-4299-aaf8-29bb03d0dee8
+INFO :      
+INFO :      Received: evaluate message 94838565-3d64-417d-8423-b97efb33081c
+INFO :      
+INFO :      Received: evaluate message 11194d1b-c03d-45ce-9bfd-a810398795e9
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 19]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 486c6a0e-ab5d-427d-9d37-acdf4eaf9bbf
+INFO :      
+INFO :      Received: train message 379ae08b-c566-4408-a22b-13e9f2d7e8ce
+INFO :      
+INFO :      Received: train message 8ddf0f29-6c19-475b-a088-6da20b5324c3
+[client 2] round 18 eval: val_acc=0.333 val_f1=0.327
+[client 2] round 19 DP fit: loss=308.2483 epsilon=7.75
+INFO :      Sent reply
+[client 3] round 18 eval: val_acc=0.333 val_f1=0.256
+[client 3] round 19 DP fit: loss=257.2766 epsilon=7.75
+[client 1] round 18 eval: val_acc=0.467 val_f1=0.424
+[client 1] round 19 DP fit: loss=295.3649 epsilon=7.75
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 19: global accuracy=0.444 macro-F1=0.415
+INFO :      fit progress: (19, 8.963679313659668, {'accuracy': 0.4444444444444444, 'precision_macro': 0.42772727272727273, 'recall_macro': 0.43434343434343436, 'f1_macro': 0.4147669313536295}, 10.15398945799825)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message 2fbccf01-052c-4aeb-85ce-f5ff6563f807
+INFO :      
+INFO :      Received: evaluate message b81e4909-45cf-40fa-9bba-b410cd415500
+INFO :      
+INFO :      Received: evaluate message f0fb7a69-6c11-4ad6-be75-28da35033f7f
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [ROUND 20]
+INFO :      configure_fit: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: train message 681ca907-2fb8-410a-bc1c-dc29029b32da
+INFO :      
+INFO :      Received: train message 3a7dee9b-5306-4d99-bcc5-56962d1732e8
+INFO :      
+INFO :      Received: train message c277bbc7-40eb-4112-ab60-fdfb05dc65c8
+[client 2] round 19 eval: val_acc=0.267 val_f1=0.237
+[client 2] round 20 DP fit: loss=415.6379 epsilon=8.00
+INFO :      Sent reply
+[client 3] round 19 eval: val_acc=0.333 val_f1=0.244
+[client 3] round 20 DP fit: loss=406.9998 epsilon=8.00
+[client 1] round 19 eval: val_acc=0.333 val_f1=0.306
+[client 1] round 20 DP fit: loss=514.1888 epsilon=8.00
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_fit: received 3 results and 0 failures
+[server] round 20: global accuracy=0.444 macro-F1=0.395
+INFO :      fit progress: (20, 8.66459846496582, {'accuracy': 0.4444444444444444, 'precision_macro': 0.5122549019607843, 'recall_macro': 0.43737373737373736, 'f1_macro': 0.39496012759170657}, 10.26247491599861)
+INFO :      configure_evaluate: strategy sampled 3 clients (out of 3)
+INFO :      
+INFO :      Received: evaluate message bacf25d6-6d4f-462b-800e-1ee664ad5488
+INFO :      
+INFO :      Received: evaluate message 801b9698-4b99-4340-9595-39d35ee4040e
+INFO :      
+INFO :      Received: evaluate message 6b0d55bb-4d92-4e15-8a1e-996759b6a898
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      Sent reply
+INFO :      aggregate_evaluate: received 3 results and 0 failures
+INFO :      
+INFO :      [SUMMARY]
+INFO :      Run finished 20 round(s) in 10.29s
+INFO :      	History (loss, distributed):
+INFO :      		round 1: 1.6229914426803589
+INFO :      		round 2: 2.7227664788564048
+INFO :      		round 3: 6.002069314320882
+INFO :      		round 4: 7.98271369934082
+INFO :      		round 5: 8.144245783487955
+INFO :      		round 6: 9.165843963623047
+INFO :      		round 7: 10.858888785044352
+INFO :      		round 8: 9.834827423095703
+INFO :      		round 9: 10.627598444620768
+INFO :      		round 10: 11.399505615234375
+INFO :      		round 11: 11.00185743967692
+INFO :      		round 12: 11.077155431111654
+INFO :      		round 13: 11.820003827412924
+INFO :      		round 14: 10.755624135335287
+INFO :      		round 15: 10.653255144755045
+INFO :      		round 16: 10.745397567749023
+INFO :      		round 17: 10.745399792989096
+INFO :      		round 18: 10.031336784362793
+INFO :      		round 19: 10.836213111877441
+INFO :      		round 20: 10.462395350138346
+INFO :      	History (loss, centralized):
+INFO :      		round 0: 1.593896746635437
+INFO :      		round 1: 1.6376022100448608
+INFO :      		round 2: 3.078049659729004
+INFO :      		round 3: 5.530391693115234
+INFO :      		round 4: 8.126564025878906
+INFO :      		round 5: 10.184608459472656
+INFO :      		round 6: 11.78642749786377
+INFO :      		round 7: 11.300249099731445
+INFO :      		round 8: 10.741541862487793
+INFO :      		round 9: 9.558137893676758
+INFO :      		round 10: 9.21347713470459
+INFO :      		round 11: 9.34356689453125
+INFO :      		round 12: 8.656060218811035
+INFO :      		round 13: 8.268760681152344
+INFO :      		round 14: 8.084805488586426
+INFO :      		round 15: 8.72799301147461
+INFO :      		round 16: 9.201017379760742
+INFO :      		round 17: 8.905021667480469
+INFO :      		round 18: 8.954512596130371
+INFO :      		round 19: 8.963679313659668
+INFO :      		round 20: 8.66459846496582
+INFO :      	History (metrics, distributed, fit):
+INFO :      	{'epsilon': [(1, 1.4636200569124231),
+INFO :      	             (2, 2.1457000044151027),
+INFO :      	             (3, 2.6873364090028904),
+INFO :      	             (4, 3.159116987508811),
+INFO :      	             (5, 3.588808266179707),
+INFO :      	             (6, 3.9717525040905155),
+INFO :      	             (7, 4.340059314379856),
+INFO :      	             (8, 4.708107072082085),
+INFO :      	             (9, 5.015029413989867),
+INFO :      	             (10, 5.321951755897651),
+INFO :      	             (11, 5.628874097805433),
+INFO :      	             (12, 5.935796439713215),
+INFO :      	             (13, 6.242718781620999),
+INFO :      	             (14, 6.525391858198833),
+INFO :      	             (15, 6.770929731725058),
+INFO :      	             (16, 7.016467605251284),
+INFO :      	             (17, 7.262005478777511),
+INFO :      	             (18, 7.5075433523037365),
+INFO :      	             (19, 7.753081225829962),
+INFO :      	             (20, 7.998619099356188)],
+INFO :      	 'epsilon_max': [(1, 1.4636200569124231),
+INFO :      	                 (2, 2.1457000044151027),
+INFO :      	                 (3, 2.6873364090028904),
+INFO :      	                 (4, 3.1591169875088108),
+INFO :      	                 (5, 3.588808266179707),
+INFO :      	                 (6, 3.971752504090516),
+INFO :      	                 (7, 4.340059314379856),
+INFO :      	                 (8, 4.708107072082084),
+INFO :      	                 (9, 5.015029413989867),
+INFO :      	                 (10, 5.321951755897651),
+INFO :      	                 (11, 5.628874097805433),
+INFO :      	                 (12, 5.935796439713215),
+INFO :      	                 (13, 6.242718781620998),
+INFO :      	                 (14, 6.525391858198832),
+INFO :      	                 (15, 6.770929731725058),
+INFO :      	                 (16, 7.016467605251284),
+INFO :      	                 (17, 7.26200547877751),
+INFO :      	                 (18, 7.5075433523037365),
+INFO :      	                 (19, 7.753081225829963),
+INFO :      	                 (20, 7.998619099356189)],
+INFO :      	 'fit_seconds': [(1, 0.52),
+INFO :      	                 (2, 0.04),
+INFO :      	                 (3, 0.04),
+INFO :      	                 (4, 0.04),
+INFO :      	                 (5, 0.04),
+INFO :      	                 (6, 0.04),
+INFO :      	                 (7, 0.04),
+INFO :      	                 (8, 0.04),
+INFO :      	                 (9, 0.04),
+INFO :      	                 (10, 0.04),
+INFO :      	                 (11, 0.04),
+INFO :      	                 (12, 0.04),
+INFO :      	                 (13, 0.04),
+INFO :      	                 (14, 0.04),
+INFO :      	                 (15, 0.04),
+INFO :      	                 (16, 0.04),
+INFO :      	                 (17, 0.04),
+INFO :      	                 (18, 0.04),
+INFO :      	                 (19, 0.04),
+INFO :      	                 (20, 0.036647058823529415)],
+INFO :      	 'noise_multiplier': [(1, 6.381764221191406),
+INFO :      	                      (2, 6.381764221191406),
+INFO :      	                      (3, 6.381764221191406),
+INFO :      	                      (4, 6.381764221191406),
+INFO :      	                      (5, 6.381764221191406),
+INFO :      	                      (6, 6.381764221191406),
+INFO :      	                      (7, 6.381764221191406),
+INFO :      	                      (8, 6.381764221191406),
+INFO :      	                      (9, 6.381764221191406),
+INFO :      	                      (10, 6.381764221191406),
+INFO :      	                      (11, 6.381764221191406),
+INFO :      	                      (12, 6.381764221191406),
+INFO :      	                      (13, 6.381764221191406),
+INFO :      	                      (14, 6.381764221191406),
+INFO :      	                      (15, 6.381764221191406),
+INFO :      	                      (16, 6.381764221191406),
+INFO :      	                      (17, 6.381764221191406),
+INFO :      	                      (18, 6.381764221191406),
+INFO :      	                      (19, 6.381764221191406),
+INFO :      	                      (20, 6.381764221191406)]}
+INFO :      	History (metrics, distributed, evaluate):
+INFO :      	{'accuracy': [(1, 0.2),
+INFO :      	              (2, 0.17777777777777778),
+INFO :      	              (3, 0.2),
+INFO :      	              (4, 0.17777777777777778),
+INFO :      	              (5, 0.3111111111111111),
+INFO :      	              (6, 0.3111111111111111),
+INFO :      	              (7, 0.3111111111111111),
+INFO :      	              (8, 0.3333333333333333),
+INFO :      	              (9, 0.3111111111111111),
+INFO :      	              (10, 0.28888888888888886),
+INFO :      	              (11, 0.28888888888888886),
+INFO :      	              (12, 0.28888888888888886),
+INFO :      	              (13, 0.26666666666666666),
+INFO :      	              (14, 0.3111111111111111),
+INFO :      	              (15, 0.3333333333333333),
+INFO :      	              (16, 0.3333333333333333),
+INFO :      	              (17, 0.3333333333333333),
+INFO :      	              (18, 0.37777777777777777),
+INFO :      	              (19, 0.3111111111111111),
+INFO :      	              (20, 0.3111111111111111)],
+INFO :      	 'f1_macro': [(1, 0.14997224997224998),
+INFO :      	              (2, 0.14793650793650795),
+INFO :      	              (3, 0.1343915343915344),
+INFO :      	              (4, 0.16275132275132276),
+INFO :      	              (5, 0.3032804232804233),
+INFO :      	              (6, 0.2777777777777778),
+INFO :      	              (7, 0.2719047619047619),
+INFO :      	              (8, 0.29005291005291),
+INFO :      	              (9, 0.27084656084656084),
+INFO :      	              (10, 0.25227513227513226),
+INFO :      	              (11, 0.26396825396825396),
+INFO :      	              (12, 0.25476190476190474),
+INFO :      	              (13, 0.24735449735449733),
+INFO :      	              (14, 0.30021164021164015),
+INFO :      	              (15, 0.2574074074074074),
+INFO :      	              (16, 0.26059644059644066),
+INFO :      	              (17, 0.2758201058201058),
+INFO :      	              (18, 0.3354112554112554),
+INFO :      	              (19, 0.26216931216931216),
+INFO :      	              (20, 0.25015873015873014)],
+INFO :      	 'precision_macro': [(1, 0.16277777777777777),
+INFO :      	                     (2, 0.1388888888888889),
+INFO :      	                     (3, 0.11555555555555554),
+INFO :      	                     (4, 0.1822222222222222),
+INFO :      	                     (5, 0.30777777777777776),
+INFO :      	                     (6, 0.28349206349206346),
+INFO :      	                     (7, 0.25222222222222224),
+INFO :      	                     (8, 0.27666666666666667),
+INFO :      	                     (9, 0.2577777777777778),
+INFO :      	                     (10, 0.2388888888888889),
+INFO :      	                     (11, 0.28968253968253965),
+INFO :      	                     (12, 0.27190476190476187),
+INFO :      	                     (13, 0.2622222222222222),
+INFO :      	                     (14, 0.3522222222222222),
+INFO :      	                     (15, 0.25587301587301586),
+INFO :      	                     (16, 0.26960317460317457),
+INFO :      	                     (17, 0.2823809523809524),
+INFO :      	                     (18, 0.3884920634920635),
+INFO :      	                     (19, 0.2796825396825397),
+INFO :      	                     (20, 0.276984126984127)],
+INFO :      	 'recall_macro': [(1, 0.2),
+INFO :      	                  (2, 0.17222222222222222),
+INFO :      	                  (3, 0.17777777777777778),
+INFO :      	                  (4, 0.18333333333333332),
+INFO :      	                  (5, 0.31666666666666665),
+INFO :      	                  (6, 0.3),
+INFO :      	                  (7, 0.3111111111111111),
+INFO :      	                  (8, 0.3333333333333333),
+INFO :      	                  (9, 0.3055555555555556),
+INFO :      	                  (10, 0.29444444444444445),
+INFO :      	                  (11, 0.2833333333333333),
+INFO :      	                  (12, 0.2833333333333333),
+INFO :      	                  (13, 0.2722222222222222),
+INFO :      	                  (14, 0.31666666666666665),
+INFO :      	                  (15, 0.3388888888888889),
+INFO :      	                  (16, 0.3277777777777778),
+INFO :      	                  (17, 0.3277777777777778),
+INFO :      	                  (18, 0.37222222222222223),
+INFO :      	                  (19, 0.3055555555555556),
+INFO :      	                  (20, 0.3111111111111111)]}
+INFO :      	History (metrics, centralized):
+INFO :      	{'accuracy': [(0, 0.24074074074074073),
+INFO :      	              (1, 0.2777777777777778),
+INFO :      	              (2, 0.2037037037037037),
+INFO :      	              (3, 0.2037037037037037),
+INFO :      	              (4, 0.18518518518518517),
+INFO :      	              (5, 0.18518518518518517),
+INFO :      	              (6, 0.14814814814814814),
+INFO :      	              (7, 0.2777777777777778),
+INFO :      	              (8, 0.25925925925925924),
+INFO :      	              (9, 0.35185185185185186),
+INFO :      	              (10, 0.3888888888888889),
+INFO :      	              (11, 0.4074074074074074),
+INFO :      	              (12, 0.46296296296296297),
+INFO :      	              (13, 0.48148148148148145),
+INFO :      	              (14, 0.48148148148148145),
+INFO :      	              (15, 0.4074074074074074),
+INFO :      	              (16, 0.42592592592592593),
+INFO :      	              (17, 0.4444444444444444),
+INFO :      	              (18, 0.4444444444444444),
+INFO :      	              (19, 0.4444444444444444),
+INFO :      	              (20, 0.4444444444444444)],
+INFO :      	 'f1_macro': [(0, 0.1479245283018868),
+INFO :      	              (1, 0.2133057280883368),
+INFO :      	              (2, 0.14024142719794894),
+INFO :      	              (3, 0.15051353874883286),
+INFO :      	              (4, 0.1598667053028108),
+INFO :      	              (5, 0.18813519813519813),
+INFO :      	              (6, 0.13665349143610012),
+INFO :      	              (7, 0.21519409383186475),
+INFO :      	              (8, 0.1816117216117216),
+INFO :      	              (9, 0.31929693961952027),
+INFO :      	              (10, 0.34939761992393564),
+INFO :      	              (11, 0.3533717948717949),
+INFO :      	              (12, 0.3877923800337594),
+INFO :      	              (13, 0.4004218004218004),
+INFO :      	              (14, 0.4252288401253918),
+INFO :      	              (15, 0.3978343294132768),
+INFO :      	              (16, 0.41171118465535034),
+INFO :      	              (17, 0.4362637362637363),
+INFO :      	              (18, 0.419664677465189),
+INFO :      	              (19, 0.4147669313536295),
+INFO :      	              (20, 0.39496012759170657)],
+INFO :      	 'precision_macro': [(0, 0.13174603174603175),
+INFO :      	                     (1, 0.30158730158730157),
+INFO :      	                     (2, 0.11582417582417581),
+INFO :      	                     (3, 0.12549019607843137),
+INFO :      	                     (4, 0.15459236326109388),
+INFO :      	                     (5, 0.3385014985014985),
+INFO :      	                     (6, 0.133859649122807),
+INFO :      	                     (7, 0.20040372670807455),
+INFO :      	                     (8, 0.18886446886446887),
+INFO :      	                     (9, 0.3383333333333333),
+INFO :      	                     (10, 0.3921056721056721),
+INFO :      	                     (11, 0.45263736263736265),
+INFO :      	                     (12, 0.48026483320600966),
+INFO :      	                     (13, 0.4367099567099567),
+INFO :      	                     (14, 0.4056721056721056),
+INFO :      	                     (15, 0.418974358974359),
+INFO :      	                     (16, 0.46126984126984133),
+INFO :      	                     (17, 0.44469696969696965),
+INFO :      	                     (18, 0.424512987012987),
+INFO :      	                     (19, 0.42772727272727273),
+INFO :      	                     (20, 0.5122549019607843)],
+INFO :      	 'recall_macro': [(0, 0.2363636363636364),
+INFO :      	                  (1, 0.2792929292929293),
+INFO :      	                  (2, 0.201010101010101),
+INFO :      	                  (3, 0.19646464646464645),
+INFO :      	                  (4, 0.1974747474747475),
+INFO :      	                  (5, 0.18282828282828284),
+INFO :      	                  (6, 0.1424242424242424),
+INFO :      	                  (7, 0.26969696969696966),
+INFO :      	                  (8, 0.25303030303030305),
+INFO :      	                  (9, 0.34494949494949495),
+INFO :      	                  (10, 0.3737373737373737),
+INFO :      	                  (11, 0.38636363636363635),
+INFO :      	                  (12, 0.4424242424242424),
+INFO :      	                  (13, 0.4606060606060606),
+INFO :      	                  (14, 0.4621212121212121),
+INFO :      	                  (15, 0.4035353535353535),
+INFO :      	                  (16, 0.41767676767676765),
+INFO :      	                  (17, 0.4398989898989899),
+INFO :      	                  (18, 0.43434343434343436),
+INFO :      	                  (19, 0.43434343434343436),
+INFO :      	                  (20, 0.43737373737373736)]}
+INFO :      
+INFO :      
+INFO :      Received: reconnect message d666a995-90bf-4ced-a160-89ec3fa1c201
+INFO :      
+INFO :      Received: reconnect message d52e10ec-bd2d-412e-ab9e-d07634a14bf1
+INFO :      
+INFO :      Received: reconnect message 38399a08-d678-4f28-b5b6-b10481805ceb
+INFO :      Disconnect and shut down
+INFO :      Disconnect and shut down
+INFO :      Disconnect and shut down
+[client 3] round 20 eval: val_acc=0.267 val_f1=0.178
+[client 2] round 20 eval: val_acc=0.267 val_f1=0.264
+[client 1] round 20 eval: val_acc=0.400 val_f1=0.309
+
+DP-FL finished in 13 s. (epsilon=8.00, delta=1e-05) global test: acc=0.444 macro-F1=0.395
+results in <repo>/results/member1_dp/m5check_tab_dp_eps8
+exit 0
