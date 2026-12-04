@@ -1,0 +1,21 @@
+track,configuration,family,precision,recall,f1
+tabular,No DP,agenttesla,0.56,0.75,0.64
+tabular,No DP,amadey,0.91,0.91,0.91
+tabular,No DP,asyncrat,0.70,0.64,0.67
+tabular,No DP,formbook,0.70,0.64,0.67
+tabular,No DP,lokibot,0.71,0.56,0.63
+tabular,DP-SGD ε=8,agenttesla,0.39,0.33,0.36
+tabular,DP-SGD ε=8,amadey,0.42,0.67,0.51
+tabular,DP-SGD ε=8,asyncrat,0.41,0.38,0.40
+tabular,DP-SGD ε=8,formbook,0.35,0.31,0.33
+tabular,DP-SGD ε=8,lokibot,0.17,0.11,0.13
+image,No DP,agenttesla,0.19,0.05,0.08
+image,No DP,amadey,0.66,0.71,0.68
+image,No DP,asyncrat,0.35,0.32,0.33
+image,No DP,formbook,0.29,0.60,0.39
+image,No DP,lokibot,0.37,0.25,0.30
+image,DP-SGD ε=8,agenttesla,0.20,0.28,0.23
+image,DP-SGD ε=8,amadey,0.00,0.00,0.00
+image,DP-SGD ε=8,asyncrat,0.24,0.18,0.20
+image,DP-SGD ε=8,formbook,0.24,0.20,0.22
+image,DP-SGD ε=8,lokibot,0.18,0.33,0.23

@@ -1,0 +1,11 @@
+track,configuration,"train time, 20 rounds (s, median)",final train loss,final test loss,parameters sent per client
+tabular,No DP,16.7,0.32,0.99,141829
+tabular,Clipping only,4.8,0.60,1.81,141829
+tabular,DP-SGD ε=50,4.8,3.63,2.75,141829
+tabular,DP-SGD ε=8,4.8,373.55,10.00,141829
+tabular,DP-SGD ε=1,4.9,193552.24,12.89,141829
+image,No DP,20.8,1.25,1.40,1957
+image,Clipping only,21.9,1.41,1.46,1957
+image,DP-SGD ε=50,20.6,1.50,1.51,1957
+image,DP-SGD ε=8,20.2,2.84,2.13,1957
+image,DP-SGD ε=1,21.0,313004.82,12.76,1957
