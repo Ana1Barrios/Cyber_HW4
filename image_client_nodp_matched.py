@@ -1,3 +1,10 @@
+"""HW5 Member 3: no-DP image client with the DP run's batch size ("matched").
+
+Like image_client_nodp.py, but SGD with learning rate 0.25 and one full batch
+per epoch, to resemble the DP-SGD settings. Note (Member 4): DP-SGD uses
+momentum 0.9 and this client does not, so it is not fully matched. The report
+therefore uses image_demo.py --mode none as the no-DP reference.
+"""
 import argparse
 import flwr as fl
 import image_common as C
@@ -13,6 +20,7 @@ class ImageClient(fl.client.NumPyClient):
         )
 
         self.model = C.build_model()
+        # Re-compile with plain SGD (no momentum) instead of Adam.
         self.model.compile(
             optimizer=__import__("tensorflow").keras.optimizers.SGD(
                 learning_rate=0.25
@@ -57,6 +65,7 @@ class ImageClient(fl.client.NumPyClient):
         }
 
     def evaluate(self, parameters, config):
+        # No client-side evaluation: the server tests the global model.
         return 0.0, 0, {}
 
 
