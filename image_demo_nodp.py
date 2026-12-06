@@ -1,3 +1,9 @@
+"""HW5 Member 3: federated run of the image track WITHOUT DP (Adam baseline).
+
+Same server logic as image_demo.py (FedAvg, 3 clients, global test after each
+round) but launches image_client_nodp.py. Results go to
+results/member3_image/image_nodp_baseline_20rounds/ by default.
+"""
 import argparse
 import csv
 import json
@@ -15,6 +21,7 @@ import image_common as C
 
 
 def weighted_average(results):
+    """Average the clients' training loss, weighted by their sample counts."""
     total = sum(n for n, _ in results)
     if total == 0:
         return {}
@@ -87,6 +94,7 @@ def main():
             "macro_f1": metrics["macro_f1"],
         }
 
+    # FedAvg over all three clients in every round.
     strategy = fl.server.strategy.FedAvg(
         fraction_fit=1.0,
         fraction_evaluate=0.0,
@@ -104,6 +112,7 @@ def main():
         fit_metrics_aggregation_fn=weighted_average,
     )
 
+    # Launch the three clients as separate processes.
     processes = [
         subprocess.Popen(
             [

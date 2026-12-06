@@ -1,3 +1,14 @@
+"""HW5 Member 3: one-command federated run of the image track (with DP).
+
+Starts a Flower server with FedAvg on 127.0.0.1 and launches the three
+image_client.py processes. After every round the server evaluates the global
+model on the global test images. Results go to results/member3_image/<run>/:
+server_rounds.csv, client*_rounds.csv, final_metrics.json, global_model.keras.
+
+    python image_demo.py                          # DP-SGD, epsilon = 8
+    python image_demo.py --target-epsilon 50      # weaker privacy
+    python image_demo.py --mode none              # same code without DP
+"""
 import argparse
 import csv
 import json
@@ -19,6 +30,12 @@ import dp_fl
 
 
 def weighted_average(results):
+    """Combine the clients' fit metrics, weighted by their sample counts.
+
+    For epsilon the worst (largest) client value is also reported, because
+    the privacy guarantee of the federation is only as strong as its weakest
+    client.
+    """
     total = sum(n for n, _ in results)
     if total == 0:
         return {}
@@ -70,6 +87,7 @@ def main():
     global_model = C.build_model()
 
     def evaluate_global(server_round, parameters, config):
+        """Server-side test of the aggregated model after each round."""
         global_model.set_weights(parameters)
 
         probabilities = global_model.predict(X_test, verbose=0)
@@ -105,6 +123,10 @@ def main():
             "macro_f1": metrics["macro_f1"],
         }
 
+    # FedAvg: the new global model is the average of the client models,
+    # weighted by their number of training images. The server needs no DP
+    # code: averaging already-noisy weights is post-processing and keeps the
+    # clients' (epsilon, delta) guarantee.
     strategy = fl.server.strategy.FedAvg(
         fraction_fit=1.0,
         fraction_evaluate=0.0,
@@ -122,6 +144,7 @@ def main():
         fit_metrics_aggregation_fn=weighted_average,
     )
 
+    # Pass the same DP settings to all three clients.
     dp_args = [
         "--mode", args.mode,
         "--target-epsilon", str(args.target_epsilon),
@@ -143,6 +166,7 @@ def main():
     if args.freeze:
         dp_args += ["--freeze", *args.freeze]
 
+    # Launch the three clients as separate processes (like separate machines).
     processes = [
         subprocess.Popen(
             [
@@ -191,6 +215,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
 
+    # Final evaluation of the last global model on the global test set.
     final_metrics = C.evaluate_model(global_model, X_test, y_test)
     final_epsilon = (
         rows[-1].get("clients_epsilon_max", -1) if rows else -1

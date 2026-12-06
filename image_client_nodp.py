@@ -1,3 +1,10 @@
+"""HW5 Member 3: Flower client for the image track WITHOUT DP (baseline).
+
+Same data and CNN as image_client.py, but plain Keras training with Adam and
+batch size 16. Started by image_demo_nodp.py. Member 4 found that this is not
+the like-for-like reference for DP-SGD (different optimizer); the report uses
+image_demo.py --mode none instead (results/member4_eval/RESULTS.md, section 5).
+"""
 import argparse
 import flwr as fl
 import image_common as C
@@ -24,6 +31,7 @@ class ImageClient(fl.client.NumPyClient):
         return self.model.get_weights()
 
     def fit(self, parameters, config):
+        """One round: start from the global weights, train locally, send back."""
         self.model.set_weights(parameters)
 
         epochs = int(config.get("local_epochs", 5))
@@ -50,6 +58,8 @@ class ImageClient(fl.client.NumPyClient):
         }
 
     def evaluate(self, parameters, config):
+        # No client-side evaluation: the server tests the global model on the
+        # held-out global test set instead.
         return 0.0, 0, {}
 
 

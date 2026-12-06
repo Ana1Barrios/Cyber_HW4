@@ -1,0 +1,5 @@
+ok  q=0.281 z=1.10 steps=  356: eps ours 44.4659 vs dp_accounting 44.4659
+ok  q=0.010 z=1.00 steps=10000: eps ours 6.7194 vs dp_accounting 6.7194
+ok  q=1.000 z=5.00 steps=   20: eps ours 4.1619 vs dp_accounting 4.1619
+ok  q=0.300 z=3.00 steps=   50: eps ours 3.5159 vs dp_accounting 3.5159
+all DP tests passed

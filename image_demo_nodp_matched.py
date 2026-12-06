@@ -1,3 +1,9 @@
+"""HW5 Member 3: federated no-DP image run with image_client_nodp_matched.py.
+
+Identical to image_demo_nodp.py except for the client script (SGD, full batch).
+See the note in image_client_nodp_matched.py on why the report does not use
+this run as the no-DP reference.
+"""
 import argparse
 import csv
 import json
@@ -15,6 +21,7 @@ import image_common as C
 
 
 def weighted_average(results):
+    """Average the clients' training loss, weighted by their sample counts."""
     total = sum(n for n, _ in results)
     if total == 0:
         return {}
@@ -87,6 +94,7 @@ def main():
             "macro_f1": metrics["macro_f1"],
         }
 
+    # FedAvg over all three clients in every round.
     strategy = fl.server.strategy.FedAvg(
         fraction_fit=1.0,
         fraction_evaluate=0.0,

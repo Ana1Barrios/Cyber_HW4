@@ -1,4 +1,20 @@
-# Cyber_HW4 - Malware classification with Federated Learning
+# Cyber_HW4 / HW5 - Malware classification with Federated Learning (+ Differential Privacy)
+
+## Homework 5: FL under differentially-private protection
+| Path | Content | Member |
+|---|---|---|
+| `member1_dp/` | DP module: DP-SGD, update mode, RDP accountant; `DP_EXPLANATION.md` | 1 |
+| `member1_dp/demo_dp_fl.py`, `results/member1_dp/` | FL + DP workflow and integration runs (tabular track) | 2 |
+| `image_*.py`, `malware_images/` | malware image dataset and CNN, FL + DP (image track) | 3 |
+| `member4_eval/`, `results/member4_eval/` | 145 evaluation runs, tables (`TABLES.md`), figures, `RESULTS.md` | 4 |
+| `member5_report/`, `reports/Papois_HW5_Report.docx` | integration check, workflow diagram, report, ZIP | 5 |
+
+Quick start (from the repo root): `python member1_dp/demo_dp_fl.py` (tabular, ε = 8) and
+`python image_demo.py` (images, ε = 8). Details: `member5_report/README.md`.
+
+---
+
+## Homework 4
 
 Homework 4: replace the Midterm's centralised model (hybrid API + network) with Federated Learning (3 clients).
 
